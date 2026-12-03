@@ -33,7 +33,7 @@ DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 ALLOWED_HOSTS = [
     h.strip() for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h.strip()
 ]
-if DEBUG: ALLOWED_HOSTS += ['127.0.0.1', 'localhost']
+if DEBUG: ALLOWED_HOSTS += ['127.0.0.1', 'localhost', 'ristretto-api-ppi.vercel.app']
 
 # Application definition
 
