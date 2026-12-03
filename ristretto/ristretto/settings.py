@@ -30,10 +30,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'chave_dev')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = [
-    h.strip() for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h.strip()
-]
-if DEBUG: ALLOWED_HOSTS += ['127.0.0.1', 'localhost', 'ristretto-api-ppi.vercel.app']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'ristretto-api-ppi.vercel.app']
 
 # Application definition
 
