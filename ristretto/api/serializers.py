@@ -36,12 +36,14 @@ class DuracaoSerializer(serializers.ModelSerializer):
         ]
 
     # Vê se o termino é antes do inicio
-    def validate(self, datas):
-        if datas['data_termino'] < datas['data_inicio']:
-            raise serializers.ValidationError(
-                'A data de término não pode ser anterior a data de início.'
-            )
-        return datas
+def validate(self, dados):
+    inicio = dados.get('data_inicio', getattr(self.instance, 'data_inicio', None))
+    termino = dados.get('data_termino', getattr(self.instance, 'data_termino', None))
+    if inicio and termino and termino < inicio:
+        raise serializers.ValidationError(
+            'A data de término não pode ser anterior à data de início.'
+        )
+    return dados
 
 
 class CategoriaSerializer(serializers.ModelSerializer):
